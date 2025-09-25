@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Santo Rosário - Terço Online</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: url('https://p4.wallpaperbetter.com/wallpaper/52/20/1020/holy-bible-holy-rosary-cross-jesus-christ-wallpaper-preview.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+    .overlay {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 1rem;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+    .gold-title {
+      font-size: 2.5rem;
+      font-weight: 900;
+      background: linear-gradient(45deg, #b8860b, #ffd700, #daa520);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-6">
+
+  <!-- Card central -->
+  <div class="overlay max-w-2xl w-full p-8 text-center">
+    <!-- Título dourado -->
+    <h2 class="gold-title">✧ Santo Rosário ✧</h2>
+    
+    <!-- Subtítulo dourado do tipo de mistério -->
+    <h3 id="tipoMisterio" class="gold-title text-xl mb-4"></h3>
+
+    <!-- Título principal -->
+    <h1 class="text-4xl font-extrabold text-blue-900 drop-shadow mb-3">Terço Online</h1>
+    <p id="misterio" class="text-lg text-gray-800 italic mb-8">Selecione "Iniciar" para rezar</p>
+
+    <!-- Botões -->
+    <div class="flex flex-wrap gap-4 justify-center">
+      <button id="startBtn" class="flex items-center gap-2 bg-blue-600 hover:bg-blue-800 text-white px-6 py-3 rounded-xl shadow-lg transition">
+        ▶ Iniciar
+      </button>
+      <button id="pauseBtn" class="flex items-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-3 rounded-xl shadow-lg transition">
+        ⏸ Pausar
+      </button>
+      <button id="stopBtn" class="flex items-center gap-2 bg-red-600 hover:bg-red-800 text-white px-6 py-3 rounded-xl shadow-lg transition">
+        ⏹ Parar
+      </button>
+    </div>
+  </div>
+
+  <!-- Rodapé -->
+  <footer class="mt-10 text-center text-sm text-gray-900 bg-white/70 backdrop-blur-sm px-4 py-2 rounded-lg shadow-md">
+    ✦ Desenvolvido por <span class="font-semibold text-blue-800">LinoTech</span> © 2025
+  </footer>
+
+  <script>
+    // Orações fixas completas
+    const oracoesFixas = {
+      oferecimento: "Divino Jesus, nós Vos oferecemos este terço que vamos rezar, contemplando os mistérios da nossa redenção. Concedei-nos, por intercessão da Virgem Maria, Mãe de Deus e nossa Mãe, as virtudes que nos são necessárias para bem rezá-lo, e a graça de ganharmos as indulgências desta santa devoção.",
+      creio: "Creio em Deus Pai Todo-Poderoso, Criador do Céu e da Terra; e em Jesus Cristo, Seu único Filho, nosso Senhor; que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos; foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos Céus, está sentado à direita de Deus Pai Todo-Poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo; na Santa Igreja Católica; na comunhão dos Santos; na remissão dos pecados; na ressurreição da carne; na vida eterna. Amém.",
+      paiNosso: "Pai Nosso, que estais nos céus, santificado seja o Vosso nome. Venha a nós o Vosso Reino. Seja feita a Vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje. Perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido. E não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.",
+      aveMaria: "Ave Maria, cheia de graça, o Senhor é convosco. Bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós pecadores, agora e na hora da nossa morte. Amém.",
+      gloria: "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém.",
+      salveRainha: "Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos os degredados filhos de Eva; a vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei. E depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre. Ó clemente, ó piedosa, ó doce sempre Virgem Maria. Rogai por nós, Santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém."
+    };
+
+    // Mistérios conforme o dia da semana
+    const misterios = {
+      gozosos: [
+        "A anunciação do Anjo a Maria",
+        "A visita de Maria a sua prima Isabel",
+        "O Nascimento de Jesus",
+        "A apresentação de Jesus no Templo",
+        "A perda e o reencontro do menino Jesus em Jerusalém"
+      ],
+      dolorosos: [
+        "A agonia de Jesus no Horto das Oliveiras",
+        "A flagelação de Jesus atado à coluna",
+        "A coroação de espinhos",
+        "Jesus carrega a Cruz para o Calvário",
+        "Crucificação, sofrimento e morte de Jesus"
+      ],
+      gloriosos: [
+        "A Ressurreição de Jesus",
+        "A Ascensão de Jesus ao Céu",
+        "A descida do Espírito Santo sobre os apóstolos",
+        "A assunção de Maria ao Céu",
+        "A coroação de Maria como Rainha do Céu"
+      ],
+      luminosos: [
+        "O Batismo no rio Jordão",
+        "A auto-revelação nas Bodas de Caná",
+        "O anúncio do Reino com o convite à conversão",
+        "A transfiguração no Monte Tabor",
+        "A instituição da Eucaristia"
+      ]
+    };
+
+    // Dia da semana atual (0 = domingo, 1 = segunda, ..., 6 = sábado)
+    const hoje = new Date().getDay();
+    const nomesDias = ["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
+
+    let misteriosDoDia = [];
+    let tipoMisterio = "";
+
+    switch (hoje) {
+      case 1: // Segunda-feira
+        misteriosDoDia = misterios.gozosos;
+        tipoMisterio = "Mistérios da Alegria (Gozosos)";
+        break;
+      case 2: // Terça-feira
+        misteriosDoDia = misterios.dolorosos;
+        tipoMisterio = "Mistérios da Dor (Dolorosos)";
+        break;
+      case 3: // Quarta-feira
+        misteriosDoDia = misterios.gloriosos;
+        tipoMisterio = "Mistérios da Glória (Gloriosos)";
+        break;
+      case 4: // Quinta-feira
+        misteriosDoDia = misterios.luminosos;
+        tipoMisterio = "Mistérios da Luz (Luminosos)";
+        break;
+      case 5: // Sexta-feira
+        misteriosDoDia = misterios.dolorosos;
+        tipoMisterio = "Mistérios da Dor (Dolorosos)";
+        break;
+      case 6: // Sábado
+        misteriosDoDia = misterios.gozosos;
+        tipoMisterio = "Mistérios da Alegria (Gozosos)";
+        break;
+      case 0: // Domingo
+        misteriosDoDia = misterios.gloriosos;
+        tipoMisterio = "Mistérios da Glória (Gloriosos)";
+        break;
+    }
+
+    // Exibir subtítulo e mensagem inicial
+    const misterioEl = document.getElementById("misterio");
+    const tipoMisterioEl = document.getElementById("tipoMisterio");
+    tipoMisterioEl.innerText = tipoMisterio;
+    misterioEl.innerText = `Hoje é ${nomesDias[hoje]}. Contemplamos os ${tipoMisterio}.`;
+
+    // Função para gerar cada mistério
+    function gerarMisterio(numero) {
+      let oracoesM = [];
+      const contemplacao = misteriosDoDia[numero - 1];
+      oracoesM.push(`No ${numero}º mistério contemplamos: ${contemplacao}`);
+      oracoesM.push(oracoesFixas.paiNosso);
+      for (let i = 0; i < 10; i++) oracoesM.push(oracoesFixas.aveMaria);
+      oracoesM.push(oracoesFixas.gloria);
+      return oracoesM;
+    }
+
+    // Função para gerar o terço completo
+    function gerarTerco() {
+      let sequencia = [];
+      sequencia.push("Iniciemos o Santo Terço, Pelo sinal da Santa Cruz, livrai-nos, Deus nosso Senhor, dos nossos inimigos. Em nome do Pai, e do Filho e do Espírito Santo. Amém.");
+      sequencia.push(oracoesFixas.oferecimento);
+      sequencia.push(oracoesFixas.creio);
+      sequencia.push(oracoesFixas.paiNosso);
+      for (let i = 0; i < 3; i++) sequencia.push(oracoesFixas.aveMaria);
+      sequencia.push(oracoesFixas.gloria);
+      for (let i = 1; i <= 5; i++) sequencia = sequencia.concat(gerarMisterio(i));
+      sequencia.push("Oração final:");
+      sequencia.push(oracoesFixas.salveRainha);
+      sequencia.push("Concluímos o Santo Terço. Em nome do Pai, do Filho e do Espírito Santo. Amém.");
+      return sequencia;
+    }
+
+    // Controle do terço com voz
+    let oracoes = [];
+    let index = 0;
+    let rezando = false;
+    let pausado = false;
+    let utterance;
+
+    function proximaOracao() {
+      if (index >= oracoes.length) {
+        misterioEl.innerText = "Terço concluído!";
+        rezando = false;
+        return;
+      }
+      if (pausado) return;
+      const textoAtual = oracoes[index];
+      misterioEl.innerText = textoAtual;
+      utterance = new SpeechSynthesisUtterance(textoAtual);
+      utterance.lang = "pt-BR";
+      utterance.onend = () => {
+        if (!pausado) {
+          index++;
+          proximaOracao();
+        }
+      };
+      speechSynthesis.speak(utterance);
+    }
+
+    // Botões
+    const startBtn = document.getElementById("startBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const stopBtn = document.getElementById("stopBtn");
+
+    startBtn.addEventListener("click", () => {
+      if (!rezando) {
+        rezando = true;
+        pausado = false;
+        oracoes = gerarTerco();
+        index = 0;
+        proximaOracao();
+      } else if (pausado) {
+        pausado = false;
+        speechSynthesis.resume();
+      }
+    });
+
+    pauseBtn.addEventListener("click", () => {
+      if (rezando && !pausado) {
+        pausado = true;
+        speechSynthesis.pause();
+      }
+    });
+
+    stopBtn.addEventListener("click", () => {
+      pausado = false;
+      rezando = false;
+      speechSynthesis.cancel();
+      misterioEl.innerText = `Hoje é ${nomesDias[hoje]}. Contemplamos os ${tipoMisterio}.`;
+      index = 0;
+    });
+  </script>
+</body>
+</html>
